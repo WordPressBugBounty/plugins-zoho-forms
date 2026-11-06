@@ -4,13 +4,13 @@
 Plugin Name:Zoho Forms 
 Plugin URI: http://wordpress.org/extend/plugins/zohoforms
 Description: Try Zoho Forms, the best WordPress contact form plugin! Create contact, payment & custom forms with a drag and drop builder. Get started for free!
-Version: 5.0
+Version: 5.0.1
 Author: Zoho Forms
 Author URI: https://forms.zoho.com
 */
 
 // Keep in sync with the Version header above.
-define('ZOHO_FORMS_VERSION', '5.0');
+define('ZOHO_FORMS_VERSION', '5.0.1');
 
 //Shortcode for embeding the form
 
@@ -28,7 +28,9 @@ function zohoForms($atts, $content = null) {
         'formtitle' => ''
 	), $atts));
 
-    $src=$atts['src'];
+    if(empty($src) || !preg_match('#^https://#i', trim($src))){
+        return '';
+    }
     $height = "600px";
     $width = "100%";
     $urlParams = '';

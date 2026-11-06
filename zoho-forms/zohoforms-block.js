@@ -6,6 +6,16 @@ var favIcon = wpCreateElem("img", {
   	src: zohoFormsBlock.favIconPath,
   	alt: "Zoho Forms"
 });
+function zfIsSafeFormUrl(url){
+	if(typeof url !== "string" || url.length === 0){
+		return false;
+	}
+	try{
+		return new URL(url.trim()).protocol === "https:";
+	}catch(e){
+		return false;
+	}
+}
 var zohoFormsAttributes = {
 	zf_short_code: {type: 'string'},
 	formPerma: {type: 'string'},
@@ -127,6 +137,9 @@ wp.blocks.registerBlockType('zoho/zoho-forms',{
   		}, [isAutoHeight, props.attributes.formPerma]);
   		if(isEmbedded){
   			var iframeSrc = props.attributes.formPerma;
+  			if(!zfIsSafeFormUrl(iframeSrc)){
+  				return wpCreateElem("div", blockProps, wpCreateElem("p", { className: "zf-wb-invalidForm" }, "This Zoho Forms block has an invalid form URL. Please remove the block and embed the form again."));
+  			}
   			if(isAutoHeight && iframeSrc && iframeSrc.indexOf("zf_rszfm=") === -1){
   				iframeSrc += (iframeSrc.indexOf("?") === -1 ? "?" : "&") + "zf_rszfm=1";
   			}
@@ -236,7 +249,7 @@ wp.blocks.registerBlockType('zoho/zoho-forms',{
 	  				$(permaLinkErrElem).show();
 	  				return;
 	  			}
-	  			if(formPerma.toLowerCase().indexOf("https://") !== 0){
+	  			if(!zfIsSafeFormUrl(formPerma)){
 	  				$(permaLinkErrElem).text("Enter a valid permalink Url");
 	  				$(permaLinkErrElem).parent().addClass("zf-wb-errorCont");
 	  				$(permaLinkErrElem).show();
@@ -304,9 +317,11 @@ wp.blocks.registerBlockType('zoho/zoho-forms',{
 
   		//saving shotcode and rendering the form
   		function saveShortCode(formPerma,width,height,embedType,autoHeight,urlParams, formTitle){
+  			if(!zfIsSafeFormUrl(formPerma)){
+  				return;
+  			}
   			var escapedFormTitle = formTitle.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
   			var shortCode="[zohoForms formtitle='" + escapedFormTitle + "' src="+formPerma+" width="+width+" height="+height+" type="+embedType+" autoheight="+autoHeight+" urlparams="+urlParams+" /]";
-  			var iframe = wpCreateElem("iframe",{src: formPerma,width: width,height: height,frameborder:"0"});
   			props.setAttributes({zf_short_code:shortCode});
   			props.setAttributes({formPerma:formPerma});
   			props.setAttributes({height:height});
@@ -315,7 +330,6 @@ wp.blocks.registerBlockType('zoho/zoho-forms',{
   			props.setAttributes({autoheight:autoHeight});
   			props.setAttributes({formtitle:formTitle});
   			getElem("#formPermaLinkPasteDiv").hide();
-  			getElem("#blockEditShortCodeDiv").html(iframe);
   			getElem("#blockEditShortCodeDiv").show();
   		}
   		//while choosing embed form threw perma url

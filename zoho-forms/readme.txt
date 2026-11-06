@@ -4,8 +4,8 @@ Contributors: zoho
 Donate link: https://www.zoho.com/
 Tags: contact form, form builder, custom form, forms, form plugin
 Requires at least: 2.8
-Tested up to: 7.1.3
-Stable tag: 5.0
+Tested up to: 7.1.4
+Stable tag: 5.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -232,6 +232,10 @@ To customize the appearance of your form on a WordPress page, go to the Themes t
 
 == Changelog ==
 
+= 5.0.1 =
+
+*  Bug fixes and security updates.
+
 = 5.0 =
 
 * Refreshed the Zoho Forms plugin with a new look for embedding forms.
@@ -298,6 +302,6 @@ To customize the appearance of your form on a WordPress page, go to the Themes t
 
 == Upgrade Notice ==
 
-= 5.0 =
+= 5.0.1 =
 
-* Refreshed the Zoho Forms plugin with a new look for embedding forms.
+*  Bug fixes and security updates.
