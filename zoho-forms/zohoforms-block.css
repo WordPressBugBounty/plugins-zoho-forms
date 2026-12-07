@@ -57,57 +57,7 @@ display: block;
 
 .zf-wb-errorCont p{font-size:13px !important; color:#ff0000;     margin: 0;
 margin-bottom: 4px;}
-.zf-wb-dropWrapper{     
-    border: 1px solid #ccd6e0;
-    position: relative;
-    height: 38px;
-    -moz-border-radius: 4px;
-    -webkit-border-radius: 4px;
-    border-radius: 4px;
-    overflow: hidden;
-    margin-bottom: 6px;
-}
-.zf-wb-dropWrapper::before{ content: "";
-right: 18px;
-position: absolute;
-border-left: 6px solid transparent;
-border-right: 6px solid transparent;
-border-top: 17px solid #222;
-border: solid #222;
-border-width: 0 1.5px 1.5px 0;
-top: 17px;
-width: 10px;
-height: 10px;
-box-sizing: border-box;
-transform: rotate(45deg);}
 
-.zf-wb-dropWrapper select{
-    position: absolute;
-    top: 0;
-    border: 0 none !important;
-    width: 100%;
-    max-width: 100%;
-    outline: none !important;
-    -moz-outline: none !important;
-    margin: 0;
-     appearance: none;
-    -moz-appearance: radio-container;
-    -webkit-appearance: none;
-    background: transparent;
-    text-overflow: '';
-     webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    -o-user-select: none;
-    user-select: none;
-    text-indent: 2px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    height: auto;
-    font-size: 14px !important;
-    padding-bottom: 5px;
-    line-height: inherit;;
-    }
 
  .zf-wb-innerWrapper a { color: #24A68A !important;text-decoration: underline !important;box-shadow: none !important;}
  .zf-wb-innerWrapper span {         color: #454e5c;
@@ -115,10 +65,6 @@ font-size: 13px;
 display: flex;
 flex-wrap: wrap;
 gap: 4px;}
-.zf-wb-dropWrapper select{    height: 51px;
-padding-left: 18px;
-color: #222;
-font-size: 16px !important;}
 
 
 .cusCheckBox [type="checkbox"] {
@@ -437,138 +383,10 @@ background: #24a68a;
 color: #fff;
 border: 1px solid #24a68a;
 }
-.connFormFooter .greenBtnNew:hover,
-.refFormFooter .greenBtnNew:hover {
+.connFormFooter .greenBtnNew:hover{
 box-shadow: 0px 6px 45px 0px rgba(0, 0, 0, 0.18) inset;
 background: #24a68a;
 border: 1px solid #24a68a;
-}
-.customAddMapping {
-display: flex;
-align-items: center;
-justify-content: space-evenly;
-padding: 10px 0;
-border-bottom: 1px solid rgba(230, 230, 230, 0.6);
-background: #f6f8fb;
-position: relative;
-}
-.customAddMapping::before {
-content: "";
-position: absolute;
-width: 50%;
-border-top: 1px dashed #a3a6b0;
-}
-.customAddMapping a {
-background: #f6f8fb;
-position: relative;
-padding: 0 10px;
-display: flex;
-align-items: center;
-}
-.customAddMapping span {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-width: 27px;
-height: 27px;
-border-radius: 10px;
-background: #fff;
-border: 1px solid #e3dddd;
-font-size: 12px;
-color: #444;
-font-weight: 500;
-margin-right: 8px;
-}
-.customAddMapping a.is-selected span {
-border: 1px solid transparent;
-background: #24a68a;
-color: #fff;
-}
-.customAddMapping span img {
-    width: 14px;
-}
-.customAddMapping em {
-color: #222;
-font-size: 14px;
-font-weight: 500;
-max-width: 200px;
-overflow: hidden;
-text-overflow: ellipsis;
-white-space: nowrap;
-display: inline-block;
-padding-right: 2px;
-font-style: normal;
-}
-.customAddMapping a.is-selected em {
-color: #23a689;
-}
-.zf-wb-signWrapper {
-display: flex;
-box-sizing: border-box;
-width: 100%;
-padding: 32px;
-text-align: left;
-flex-direction: column;
-overflow: hidden;
-overflow-y: auto;
-position: relative;
-}
-.zf-wb-signWrapper h2 {
-font-size: 15px;
-color: #000;
-font-weight: 500;
-margin: 0;
-margin-bottom: 12px;
-}
-.accCardCont {
-display: flex;
-flex-flow: column;
-gap: 20px;
-}
-.accConectCard {
-    border: 1px solid #e2e8ef;
-    border-radius: 12px;
-    padding: 20px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-.accConectCard:hover {
-border: 1px solid #c2c8ce;
-}
-.accConectCard.selected {
-border: 1px solid #23a689;
-background: #fafffe;
-}
-.accConectCard i {
-    width: 50px;
-    height: 50px;
-    border: 1px solid #e2e8ef;
-    border-radius: 12px;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    flex-shrink: 0;
-}
-.accConectCard i img {
-width: 18px;
-}
-.accConectCard h4 {
-font-size: 15px;
-color: #000;
-font-weight: 500;
-margin: 0;
-margin-bottom: 6px;
-}
-.accConectCard p {
-color: #454e5c;
-font-size: 14px;
-line-height: 150%;
-margin: 0;
-font-weight: 400;
 }
 .embedFormDivider {
 width: 100%;
@@ -615,45 +433,6 @@ border: 1px solid #24a68a;
 border-radius: 3px;
 }
 
-.refreshCont {
-padding: 24px 32px;
-display: flex;
-flex-flow: column;
-align-items: center;
-justify-content: center;
-min-height: 360px;
-}
-.refreshCont img {
-width: 120px;
-height: 120px;
-margin-bottom: 16px;
-}
-.refreshCont h3 {
-font-size: 14px;
-color: #222;
-margin-bottom: 28px;
-font-weight: 600;
-}
-.refFormFooter {
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 16px;
-}
-.refFormFooter button {
-border-radius: 50px;
-padding: 12px 32px;
-background: #fff;
-border: 1px solid #d3dce0;
-font-size: 14px;
-min-width: 105px;
-position: relative;
-}
-.refFormFooter .greenBtnNew {
-background: #24a68a;
-color: #fff;
-border: 1px solid #24a68a;
-}
 .newBtnLoader {
 font-size: 7px;
 float: left;
@@ -724,85 +503,8 @@ display: flex;
 .block-editor-block-list__layout.is-root-container > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
 max-width: 750px;
 }
-.zf-wb-dropWrapper::before {
-display: none;
-}
-.zf-wb-innerWrapper .select2-container .selection {
-width: 100%;
-display: block;
-height: 38px;
-border: none;
-}
-.zf-wb-innerWrapper .select2-container--default .select2-selection--single {
-background-color: #fff;
-border: none;
-border-radius: 4px;
-height: 38px;
-line-height: 41px;
-}
-.zf-wb-innerWrapper .select2-container--default .select2-selection--single .select2-selection__rendered {
-color: #444;
-line-height: 38px;
-font-size: 13px;
-font-weight: 400;
-padding-left: 12px;
-}
-.zf-wb-containerWrapper .select2-dropdown {
-z-index: 100000;
-background: #fff;
-border: 1px solid #d3dce0;
--webkit-border-radius: 0px 0px 8px 8px;
--moz-border-radius: 0px 0px 8px 8px;
-border-radius: 8px;
-box-shadow: 0px 1px 15px 0px #0000001A;
-box-sizing: border-box;
-}
-.zf-wb-containerWrapper .select2-results__option {
-padding: 9px 12px;
-border-radius: 4px;
-margin-bottom: 2px;
-position: relative;
-line-height: 150%;
-font-size: 13px;
-color: #222 !important;
-}
 
-.zf-wb-containerWrapper .select2-container--default .select2-results__option--highlighted[aria-selected] {
-background: rgb(241 244 247 / 70%);
-color: #222 !important;
-}
-.zf-wb-containerWrapper .select2-container--default .select2-results__option[aria-selected=true] {
-background:  rgb(233 246 243) !important;
-color: rgb(36 166 138) !important;
-}
-.zf-wb-containerWrapper .select2-container--default .select2-results > .select2-results__options {
-margin: 4px;
-}
-.zf-wb-containerWrapper .select2-container--default .select2-selection--single .select2-selection__arrow b {
-border-color: #888 transparent transparent transparent;
-border-style: solid;
-left: 3px;
-margin-left: -4px;
-margin-top: -2px;
-position: absolute;
-top: 50%;
-width: 7px;
-height: 7px;
-border-width: 0;
-border-top: 1.5px solid rgb(34 34 34);
-border-left: 1.5px solid rgb(34 34 34);
-transform: rotate(223deg);
-}
 
-.zf-wb-containerWrapper .select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
-transform: rotate(47deg);
-width: 7px;
-height: 7px;
-border-width: 0;
-border-top: 1.5px solid #222;
-border-left: 1.5px solid #222;
-top: 57%;
-}
 
 @-webkit-keyframes newload {
 0% {
